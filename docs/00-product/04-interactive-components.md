@@ -162,3 +162,136 @@ Shared primitives: `<Diagram>` (SVG canvas with zoom/pan, glyph set), `<Edge ani
 
 ### `Quiz`
 - From `:::quiz`; stores results; SM-2 spaced repetition schedule in localStorage.
+
+---
+
+## Concepts track visuals (added 2026-12-11)
+
+Every concept visual also renders a **ResponsibilityBadge** row (🟢 Managed / 🟡 Configure / 🟠 Assemble / 🔴 Build) for AWS, GCP, Azure, sourced from the lesson's "Who does it for you" table.
+
+### `maglev-table`
+- **Purpose:** O(1) consistent-hash lookup with minimal disruption.
+- **Controls:** backends (3–12), table size M (prime: 13, 31, 65537 shown scaled), remove/add backend.
+- **Visual:** per-backend permutation lists filling a row of M slots round-robin; on removal, highlight changed slots; metric "% entries changed" and per-backend share.
+
+### `kv-aware-routing`
+- **Purpose:** LLM prefix/KV-cache affinity vs load balance.
+- **Controls:** replicas (2–16), request mix (% sharing each of K system prompts, Zipf), policy: round-robin | prefix-hash | prefix-hash+bounded-load(ε) | KV-index scoring (overlap × w1 − queue × w2).
+- **Metrics:** cache hit rate, mean/p95 TTFT (prefill cost ∝ uncached tokens), max replica load, throughput.
+- **Tests:** deterministic seeds; bounded-load never exceeds (1+ε)·avg.
+
+### `multi-paxos-log`
+- Slots 1..n across 3–5 acceptors; leader proposes, acceptors accept, commit index advances on majority; apply to a key-value state machine panel. Fail an acceptor; fail the leader → new ballot.
+
+### `consensus-latency-map`
+- World map with draggable replica pins (3 or 5); client region selector; computed commit latency = RTT(leader→2nd-closest of majority); readouts for tolerated failures (AZ/region). Uses a static RTT matrix (data/rtt.yaml, approximate public numbers).
+
+### `chain-replication`
+- Head → middle → tail; writes propagate; reads at tail; kill middle → chain repair animation.
+
+### `aurora-quorum`
+- 6 storage segments in 3 AZs; write 4/6, read 3/6; buttons: fail AZ, fail AZ+1; show what still works; redo-log records flowing instead of pages.
+
+### `clock-skew`
+- Two nodes with adjustable drift/offset; concurrent writes; resolution policy: LWW (wall clock) | HLC | version vector; show winner and lost write.
+
+### `vector-clock-sim`
+- Three replicas; send writes and merges; vector shown per version; dominance vs concurrency highlighted; siblings panel.
+
+### `2pc-vs-saga`
+- Same checkout steps; mode 2PC (coordinator, prepare/commit, coordinator crash → blocked locks) vs orchestrated saga (steps + compensations). Fail any step at any phase.
+
+### `outbox-relay`
+- Service writes state + outbox row in one txn; relay polls/CDC publishes; consumer with dedup table; crash points: after commit, after publish, after consume.
+
+### `fencing-token`
+- Lock service grants tokens 33 → 34; client A pauses (GC slider) past lease; B writes with 34; A's late write with 33 rejected by storage. Toggle "storage checks token" off to show corruption.
+
+### `swim-gossip`
+- 20–200 nodes; periodic random ping, indirect ping via k; suspicion → confirm; piggybacked updates spreading; metrics: detection time, false positives, messages/node/s.
+
+### `gray-failure`
+- Node passes /health but fails X% of real requests; compare active health checks vs passive outlier detection (eject after N consecutive 5xx or latency z-score) with max-ejection %.
+
+### `lww-loss`
+- Two regions add different items to one cart concurrently; LWW result loses one; switch to OR-Set and both survive.
+
+### `crdt-merge`
+- three replicas apply ops offline (G-counter, OR-set, text RGA); reconnect in random order; converge; show tombstones.
+
+### `erasure-coding`
+- Object split into k data + m parity fragments placed across disks/racks/AZs; kill fragments; reconstruct; compare overhead and repair reads vs 3× replication; LRC toggle (local groups).
+
+### `durability-calculator`
+- Inputs: drives, AFR, repair time (hours), k, m, placement domains; output: annual loss probability → "nines" (Markov approximation in `logic.ts`, unit-tested against known values).
+
+### `bloom-hll-playground`
+- Bloom: bits m, hashes k, inserts n → FPR curve live; HLL: registers p, stream of ids → estimate vs true; merge two sketches.
+
+### `idempotency-key-flow`
+- Client → server with key; timeline of first attempt (timeout after side effect), retry returns stored response; concurrent duplicate → 409; different body same key → 422.
+
+### `p2c-vs-random`
+- N servers, heterogeneous request sizes; algorithms random | round-robin | P2C | least-outstanding (global view); histogram of queue lengths; p99 latency.
+
+### `global-routing`
+- World map; users by region; regions with health; DNS failover (TTL slider, % resolvers honouring TTL) vs anycast global LB; time-to-recover chart.
+
+### `admission-control`
+- load ramp 50%→300%; policies none | token bucket | concurrency limit | adaptive gradient | queue-time shedding with priorities; goodput vs offered load curve.
+
+### `retry-storm`
+- 3-layer call chain, each with retries; dependency slows; amplification counter; toggles for jitter, budgets, circuit breaker, single-layer retry.
+
+### `merkle-sync`
+- Two replicas with N buckets; introduce d differences; compare top-down; count hashes exchanged vs full scan.
+
+### `metadata-scaling`
+- Single master RAM bar fills as files grow 1×→1000×; switch to sharded metadata on KV (shards slider); ops/s capacity line; small-file vs large-file toggle.
+
+### `outage-cascade`
+- Dependency graph (DNS → regional KV → instance launch control plane → LB health checks → customer services); trigger "empty DNS record"; propagate failures over time; toggles: static stability (pre-provisioned), cached DNS/config, cells, retry budgets; survivors highlighted. Narrative modelled on the Oct 2025 us-east-1 post-incident summary (no logos).
+
+---
+
+## System Design 17–19 visuals
+
+### `responsibility-matrix`
+- Grid: building blocks × (single-AZ, multi-AZ, multi-region, multi-cloud) with 🟢🟡🟠🔴; click a cell → drawer with "behind the scenes", AWS/GCP/Azure names, published numbers with source/year.
+
+### `build-vs-buy-curve`
+- X: scale (10 TB → 10 EB, log); Y: monthly TCO; curves: managed, self-run OSS, custom; inputs: $/TB, team size & cost, ops overhead; crossover markers; uncertainty bands.
+
+### `hyperscaler-stack-compare`
+- Columns Google, Meta, Microsoft, Amazon, Netflix, LinkedIn, Uber; rows storage, metadata, DB, log, compute, analytics; each cell a card with key numbers + source year; highlight a pattern (e.g. "sharded metadata") across companies.
+
+### `zb-cost-calculator`
+- Inputs per SD 19 §2; outputs table + stacked bar per tier; preset buttons Phase A/B/C; formulas shown; values formatted with tabular numerals; unit tests for every formula.
+
+### `axp-architecture`
+- Layered diagram of SD 19; phase toggle (A/B/C) swaps components (e.g. managed Kafka → object-storage-native log); click a layer → drawer with responsibilities, numbers, build/buy, failure modes.
+
+### `retention-funnel`
+- Sankey: raw/day → dedup → compression → hot (TTL) → distilled warm → cold; sliders for ratios and TTLs; EB stored and $/month per tier.
+
+### `agent-traffic-generator`
+- In-browser AXP-Gen mini: archetypes, tenant Zipf, runs/s, error rate, shared-prefix probability; live meters: ingest MB/s (scaled), dedup ratio, avg segment size, catalog commits/s, queue depth, cost/hour. Seeded and deterministic.
+
+### `crypto-shredding`
+- Grid of segments colour-coded by data-subject key; delete one key → those blocks become "unreadable" instantly; compaction timeline physically reclaims later.
+
+---
+
+## AI 06 visuals
+
+### `ai-primitives-map`
+- 16×4 matrix (concepts × training/inference/RAG/agents); click → mechanism, failure without it, who provides it; links to concept page.
+
+### `straggler-sim`
+- N GPUs, step time = max(rank times) + comm; inject slow rank (%); toggles: straggler detection & replacement with hot spare; chart of step time and cluster utilization.
+
+### `checkpoint-pipeline`
+- GPU mem → host RAM → NVMe → object storage (async, erasure-coded) → manifest commit; timing bars; failure during upload → resume from last committed manifest.
+
+### `agent-saga`
+- Flight → hotel → payment steps as durable workflow; crash points; replay skips completed; compensation path; idempotency keys shown on each tool call.

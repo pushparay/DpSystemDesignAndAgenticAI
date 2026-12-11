@@ -72,7 +72,7 @@ Legend: **Consistency** S = strong/linearizable or serializable, T = tunable, E 
 
 | DB | Notes | Consistency | Ceiling | Managed |
 |---|---|---|---|---|
-| **Amazon DynamoDB** | Serverless; partition key + sort key; global tables (multi-region active-active, LWW; multi-region strong consistency option announced 2024/25 — verify region support) | T (eventual / strong per read) | effectively unlimited; Amazon retail-scale | AWS |
+| **Amazon DynamoDB** | Serverless; partition key + sort key; global tables: MREC (multi-active, async ~1–2 s, last-writer-wins) or MRSC (multi-region strong consistency, zero RPO, GA June 2025, limited region sets, mode fixed at creation) | T (eventual / strong per read) | effectively unlimited; Amazon retail-scale | AWS |
 | **Apache Cassandra** | Leaderless, tunable quorum, LSM, multi-DC native | T | 1000+ nodes, PBs | DataStax Astra, Keyspaces, Instaclustr |
 | **ScyllaDB** | C++ Cassandra/DynamoDB-compatible; shard-per-core | T | Discord moved trillions of messages from 177 Cassandra nodes to 72 ScyllaDB nodes (2023) | Scylla Cloud |
 | **Google Bigtable / HBase** | Sorted wide-column; range scans; Bigtable powers Google services | S per row | PBs | GCP; HBase self/EMR |

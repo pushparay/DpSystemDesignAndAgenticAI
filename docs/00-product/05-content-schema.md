@@ -8,12 +8,12 @@ All lessons are Markdown/MDX files under `docs/content/<track>/NN-slug.md`.
 const Lesson = z.object({
   title: z.string(),
   slug: z.string(),                // kebab-case, unique per track
-  track: z.enum(["system-design", "ai-systems"]),
+  track: z.enum(["system-design", "concepts", "ai-systems"]),
   order: z.number().int(),
   level: z.enum(["foundation", "intermediate", "advanced", "principal"]),
   minutes: z.number().int(),       // estimated reading+interaction time
   summary: z.string().max(240),
-  prerequisites: z.array(z.string()).default([]),   // slugs
+  prerequisites: z.array(z.string()).default([]),   // slugs; cross-track as "concepts/consensus", "ai-systems/llm-serving"
   visuals: z.array(z.string()).default([]),         // visual ids used
   tags: z.array(z.string()),
   sources: z.array(z.object({ title: z.string(), url: z.string().url(), year: z.number() })).default([]),
@@ -57,6 +57,27 @@ const Lesson = z.object({
 
 ## 3. Mandatory section order (H2)
 
+### 3a. Concept pages (`track: concepts`)
+
+1. `## Why you're reading this` (a concrete failure story)
+2. `## Where it shows up`
+3. `## Who does it for you` (table with 🟢 Managed / 🟡 Configure / 🟠 Assemble / 🔴 Build and what happens behind the scenes on AWS/GCP/Azure)
+4. `## How it works` (mechanics + at least one `:::visual`)
+5. `## When you must build it yourself`
+6. `## Where the cloud falls short`
+7. `## How the giants did it`
+8. `## AI & agentic angle`
+9. `## Failure modes`
+10. `## Interview angle`
+11. `## Check yourself`
+12. `## Connections` (prerequisites + "used in" links, also emitted into the concept graph)
+13. `## Sources`
+
+The `Who does it for you` table is parsed into a **ResponsibilityBadge** strip at the top of the page (component spec in 04).
+
+### 3b. Lesson pages (`system-design`, `ai-systems`)
+
+
 1. `## Learning goals`
 2. `## Intuition`
 3. `## Mechanics`
@@ -67,4 +88,4 @@ const Lesson = z.object({
 8. `## Check yourself`
 9. `## Sources`
 
-Exceptions: `00-index`, `13-case-studies`, `14-problem-bank`, `15-leadership-playbook`, `16-reference-map` and the AI problem bank use their own structure (documented at the top of each file).
+Exceptions: `00-index` files, SD `13-case-studies`, `14-problem-bank`, `15-leadership-playbook`, `16-reference-map`, `17-where-the-cloud-stops` (uses Mechanics with numbered sub-sections), `18-hyperscaler-internals` (per-company sections), `19-capstone` (numbered design-doc sections), and AI `05-ai-problem-bank` and `06-primitives-in-ai` use their own structure (documented at the top of each file). The validator allows these via an `exceptions` list in `lib/content/schema.ts`.

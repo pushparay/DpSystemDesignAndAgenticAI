@@ -33,7 +33,11 @@ Engineers who have only built 10K–1M-user systems have never felt these walls.
 3. A searchable, filterable **Database Atlas** comparing 60+ databases by data model, consistency, scale ceiling, latency, ops cost, managed options.
 4. A **Problem Bank** of 40+ design problems, each with a rung-by-rung solution and IC/EM/Director/Architect follow-ups.
 5. **Practice mode**: timed mock with a whiteboard canvas + rubric self-score.
-6. AI track: Data-for-AI, RAG at scale, Agentic systems, LLM inference.
+6. AI track: Data-for-AI, RAG at scale, Agentic systems, LLM inference, distributed primitives in AI.
+7. **Concepts track**: 16 distributed-systems primitives, each answering *why it exists → who does it for you (AWS/GCP/Azure, behind the scenes) → how it works → when you must build it → how the giants did it → AI/agentic angle*.
+8. **Cloud boundary clarity**: a responsibility matrix (🟢 Managed / 🟡 Configure / 🟠 Assemble / 🔴 Build) everywhere, so learners know when they can rely on the cloud and when (especially at PB–EB scale and multi-region) they cannot.
+9. **Connected knowledge**: a concept graph linking every concept ↔ lesson ↔ problem ↔ case study; every page shows prerequisites and "used in".
+10. **Capstone at the frontier**: designing an agent-era data platform from 1 PB/day to 1 EB/day, with a synthetic traffic generator and cost calculator.
 
 ## 4. Non-goals (v1)
 
@@ -54,6 +58,10 @@ Engineers who have only built 10K–1M-user systems have never felt these walls.
 | F7 | Glossary with hover cards | 02 IA |
 | F8 | Progress + spaced-repetition quiz | 04 §Quiz |
 | F9 | Full-text search | Pagefind |
+| F10 | Concepts track + ResponsibilityBadge | content/concepts, 05 §3a |
+| F11 | Concept graph `/map` | 08-concept-graph |
+| F12 | Cloud responsibility matrix `/cloud` | SD 17, 04 §responsibility-matrix |
+| F13 | Capstone tools: ZB cost calculator, AXP-Gen traffic generator | SD 19, 04 |
 
 ## 6. Success metrics
 

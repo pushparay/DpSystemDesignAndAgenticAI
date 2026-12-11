@@ -15,6 +15,7 @@ claude
 
 # 3. build content sections one at a time
 /build-section system-design
+/build-section concepts
 /build-section ai-systems
 
 # 4. add or deepen a lesson later
@@ -45,8 +46,10 @@ docs/
     06-tech-architecture-and-deploy.md
     07-roadmap.md
   content/
-    system-design/                ← 17 modules, basics → exabyte
-    ai-systems/                   ← 6 modules, data-for-AI → agentic at scale
+    system-design/                ← 20 modules, basics → exabyte → agent-era capstone
+    concepts/                     ← 17 pages: every distributed primitive, who does it in the cloud, when you build it
+    ai-systems/                   ← 7 modules, data-for-AI → agentic at scale → primitives in AI
+  00-product/08-concept-graph.md  ← how every page connects (drives /map and cross-links)
 ```
 
 ## Learning path (recommended order)
@@ -55,8 +58,10 @@ docs/
 2. `03` DB internals → `04` DB landscape → `05` sharding → `06` replication & multi-region
 3. `07` caching → `08` streaming → `09` lakehouse → `10` scaling Postgres/MySQL
 4. `11` app layer → `12` reliability/cost → `13` case studies
-5. `14` problem bank (practice) + `15` leadership playbook (EM/Director/Architect rounds)
-6. `ai-systems/*`
+5. `concepts/01–16` (interleave with SD per the cross-track path in 02-information-architecture)
+6. `17` where the cloud stops → `18` hyperscaler internals → `19` capstone (1 PB → 1 EB/day agent-era platform)
+7. `14` problem bank (practice) + `15` leadership playbook (EM/Director/Architect rounds)
+8. `ai-systems/*`, ending with `06` distributed primitives in AI
 
 ## Content accuracy policy
 

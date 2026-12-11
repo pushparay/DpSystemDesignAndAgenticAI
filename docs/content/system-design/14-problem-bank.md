@@ -92,6 +92,11 @@ rubric: [requirements, estimation, high_level, deep_dive, tradeoffs, communicati
 41. Webhook delivery platform (retries, ordering, per-endpoint isolation)
 42. Multi-region active-active user profile service (the interview that started this site)
 
+### G. Frontier scale
+43. Agent-era exhaust platform: 1 PB/day → 1 EB/day (full worked design in SD 19)
+44. Global LLM inference platform for 100M users (cache-aware routing, KV-memory admission, multi-provider fallback — see AI 06)
+45. Exabyte data-lake migration to cloud with zero user disruption (Uber-style path translation + ownership mapping — see SD 18)
+
 ## Worked example — #42 Multi-region active-active profile service
 
 **Prompt:** 500M users worldwide, profile reads p99 < 50 ms anywhere, writes p99 < 200 ms, survive a full region loss, EU data stays in EU.

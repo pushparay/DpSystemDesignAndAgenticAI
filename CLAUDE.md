@@ -25,7 +25,7 @@ You are implementing ScaleAtlas, an interactive system-design learning website. 
 ## 2. Directory contract
 
 ```
-app/                      routes (/, /learn/[track]/[slug], /practice, /compare/databases, /glossary)
+app/                      routes (/, /learn/[track]/[slug], /practice, /compare/databases, /glossary, /map, /cloud)
 components/ui/            design-system primitives (Button, Card, Pill, Tabs, Callout, Kbd)
 components/visuals/       one folder per visual id, e.g. visuals/quorum-sim/
 components/mdx/           MDX element mappings + directive renderers
@@ -38,6 +38,8 @@ tests/                    vitest unit + playwright e2e
 
 - Frontmatter must validate against the zod schema in `docs/00-product/05-content-schema.md`. Build fails otherwise.
 - Every lesson has: **Learning goals → Intuition → Mechanics → Scale ladder (how it changes at 10K/1M/100M/1B users & GB/TB/PB/EB) → Trade-offs table → Failure modes → Interview angle → Check yourself (quiz) → Sources**.
+- Every **concept** page (`docs/content/concepts/`) follows 05-content-schema §3a: Why → Where → **Who does it for you** (🟢/🟡/🟠/🔴 per cloud) → How it works → When you must build it → Where the cloud falls short → How the giants did it → **AI & agentic angle** → Failure modes → Interview → Check yourself → Connections → Sources.
+- Cross-links come from `docs/00-product/08-concept-graph.md`. When you add a page, add its nodes/edges there; the build validates the graph.
 - Every `:::visual{id}` referenced in a lesson must exist in `components/visuals/` before the lesson ships. If it doesn't exist, render the `VisualPlaceholder` (shows the spec text) and add a roadmap item.
 - Never paste long quotes from company blogs. Paraphrase; link the source.
 - Numbers about real companies: include `(source, year)` inline or in `sources:`.

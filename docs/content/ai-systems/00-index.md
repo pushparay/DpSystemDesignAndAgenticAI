@@ -21,5 +21,6 @@ updated: 2026-12-11
 | 03 | Agentic systems architecture | Design tool-using, multi-step agents with memory, durable execution, guardrails and cost control |
 | 04 | LLM inference & serving infra | Reason about prefill/decode, KV cache, batching, routing, GPUs, and self-host vs API |
 | 05 | AI design problem bank | Practise 15 AI system design problems at multiple scales |
+| 06 | Distributed primitives in AI systems | Apply every Concepts-track primitive to training, inference, RAG and agents |
 
-Prerequisites: System Design 01, 02, 04, 08, 09.
+Prerequisites: System Design 01, 02, 04, 08, 09. For module 06, the Concepts track.

@@ -34,6 +34,11 @@ The core lesson of this track: **architecture is a function of scale, and each o
 | 14 | Problem bank | 40+ problems with rung-by-rung solutions |
 | 15 | Leadership interview playbook | How EM / Director / Architect rounds are scored and how to narrate |
 | 16 | Cloud & OSS reference map | AWS / GCP / Azure / OSS equivalents for every building block |
+| 17 | **Where the cloud stops** | Know exactly what managed services guarantee across AZs/regions, why cloud multi-region is hard, and when to build |
+| 18 | **Hyperscaler internals** | Explain how Google, Meta, Microsoft, Amazon, Netflix, LinkedIn and Uber run exabytes |
+| 19 | **Capstone: agent-era data platform** | Design 1 PB/day → 1 EB/day ingest, storage, governance and serving for AI agent exhaust |
+
+The **Concepts** track (`/learn/concepts`) explains the mechanisms used throughout: consistent hashing, consensus, quorums, clocks, transactions, leases, gossip, CRDTs, erasure coding, sketches, idempotency, load balancing, admission control, Merkle trees, metadata and cells.
 
 ## Study plan (6 weeks, ~1 h/day)
 
@@ -43,3 +48,4 @@ The core lesson of this track: **architecture is a function of scale, and each o
 - **Week 4:** 09, 10, 11, 12.
 - **Week 5:** 13 + 10 problems from 14 (timed).
 - **Week 6:** 15 + 10 more problems, each narrated aloud at EM and Architect depth.
+- **Weeks 7–8:** Concepts 01–16 (two per day), then SD 17, 18, and the 19 capstone (do it as a written design doc, then compare).

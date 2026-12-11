@@ -1,5 +1,5 @@
 ---
-description: Build a whole section of the site (foundation | system-design | ai-systems) from the specs
+description: Build a whole section of the site (foundation | system-design | concepts | ai-systems) from the specs
 argument-hint: <section>
 ---
 
